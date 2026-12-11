@@ -1,3 +1,4 @@
+import { Button, Host } from '@expo/ui/swift-ui';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
@@ -15,9 +16,15 @@ export default function App() {
 }
 
 function Presses({ where }: { where: string }) {
+  const [swiftUI, setSwiftUI] = useState(0);
   return (
     <ScrollView contentContainerStyle={styles.content}>
-      <Text style={styles.counter}>{where}</Text>
+      <Text style={styles.counter}>
+        {where}: default {swiftUI}
+      </Text>
+      <Host matchContents>
+        <Button label="Default button" onPress={() => setSwiftUI((n) => n + 1)} />
+      </Host>
       {Array.from({ length: 40 }, (_, i) => (
         <View key={i} style={[styles.row, i % 2 ? styles.rowOdd : styles.rowEven]}>
           <Text style={styles.rowText}>row {i + 1}</Text>
