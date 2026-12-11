@@ -63,3 +63,16 @@ The whole sequence runs first on the first screen and then inside the page sheet
 At the end, one plain tap on each of the three buttons in the sheet checks that taps still press.
 Touches were injected into DeviceHub with `tools/simtouch.swift` and `tools/drags.sh`;
 the exact order and timing are in [media/tap-log.txt](media/tap-log.txt).
+
+## Results
+
+Presses counted after 6 drags per button (2 quick, 2 slow, 2 held). Every drag scrolled
+the list (offset 72 to 81 in the screenshots).
+
+### First screen (no sheet)
+
+| Button | quick | slow | held | Total presses |
+| --- | --- | --- | --- | --- |
+| `@expo/ui` Button (default) | 0 / 2 | 0 / 2 | 0 / 2 | **0 / 6** |
+| `@expo/ui` Button (plain) | 0 / 2 | 0 / 2 | 0 / 2 | **0 / 6** |
+| RN `Pressable` | 0 / 2 | 0 / 2 | 0 / 2 | **0 / 6** |
