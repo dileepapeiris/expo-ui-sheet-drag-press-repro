@@ -135,3 +135,17 @@ The reporter's workaround is a passive window-level gesture recognizer that, whe
 `_UIHostingView`, which cancels them. Setting `delaysContentTouches` on the ScrollView
 stops the quick drags but not the held ones. Until a fix lands in `expo-modules-core` or
 `@expo/ui`, a React Native `Pressable` or `Button` inside sheets behaves as expected.
+
+## Fix
+
+Fix PR: [expo/expo#FIXPR](https://github.com/expo/expo/pull/FIXPR), branch
+[`fix/expo-modules-core-swiftui-scroll-pan-press`](https://github.com/dileepapeiris/expo/tree/fix/expo-modules-core-swiftui-scroll-pan-press)
+on the fork. `expo-modules-core` gets a `ScrollPanTouchGate` next to `SystemMenuTouchGate`:
+a passive gesture recognizer on the window that never delays or cancels touches. When a touch
+starts inside an Expo SwiftUI hosting view, it follows every `UIScrollView` pan that tracks the
+touch, and when that pan begins it cancels (disables and re-enables) the touch's recognizers
+that have already begun inside a hosting view under that scroll view. Recognizers that have not
+begun are left to UIKit, which fails them itself, and nested scroll views are left to UIKit too.
+
+The same diff is in [media/after-fix/expo-modules-core-scroll-pan-touch-gate.patch](media/after-fix/expo-modules-core-scroll-pan-touch-gate.patch)
+(monorepo paths under `ios/ExpoModulesCore/`; in the published 58.2.1 package the folder is `ios/Core/`).
