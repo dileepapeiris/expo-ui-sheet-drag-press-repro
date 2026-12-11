@@ -93,3 +93,22 @@ held drag and most slow drags pressed the button that the finger started on, whi
 React Native `Pressable` beside them was never pressed, and nothing was pressed on the
 first screen. The 300 ms drags did not press here; the reporter saw quick drags press on
 iOS 27.2, so the threshold may differ by iOS version or drag speed.
+
+## Media
+
+Screenshots are taken right after each drag, before the reset, so they show the counters
+and the scroll offset that the drag produced.
+
+| File | What it shows |
+| --- | --- |
+| [media/screen-vs-sheet.png](media/screen-vs-sheet.png) | after the same 6 drags on the default button: screen 0 presses, sheet 3 presses |
+| [media/sheet-default-button-drags.gif](media/sheet-default-button-drags.gif) | the 6 drags on the sheet's default button; the counter rises on the slow and held drags |
+| [media/sheet-recording.mp4](media/sheet-recording.mp4) | the whole sheet part of the run (70 s) |
+| [media/recording.mp4](media/recording.mp4) | the full run, first screen then sheet (134 s) |
+| [media/tap-log.txt](media/tap-log.txt) | every drag with its kind, start point and screenshot |
+| [media/versions.txt](media/versions.txt) | simulator, Xcode and package versions |
+
+Per-step screenshots: `media/screen-NN-<button>-<kind>.png` for the first screen and
+`media/sheet-NN-<button>-<kind>.png` for the sheet, numbered in the order of the tap log.
+`*-00-initial.png` is the state before any drag and `sheet-19-after-taps.png` the state after
+the three control taps.
