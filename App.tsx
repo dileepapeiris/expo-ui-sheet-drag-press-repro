@@ -19,10 +19,11 @@ export default function App() {
 function Presses({ where }: { where: string }) {
   const [swiftUI, setSwiftUI] = useState(0);
   const [plain, setPlain] = useState(0);
+  const [pressable, setPressable] = useState(0);
   return (
     <ScrollView contentContainerStyle={styles.content}>
       <Text style={styles.counter}>
-        {where}: default {swiftUI} · plain {plain}
+        {where}: default {swiftUI} · plain {plain} · pressable {pressable}
       </Text>
       <Host matchContents>
         <Button label="Default button" onPress={() => setSwiftUI((n) => n + 1)} />
@@ -34,6 +35,9 @@ function Presses({ where }: { where: string }) {
           onPress={() => setPlain((n) => n + 1)}
         />
       </Host>
+      <Pressable onPress={() => setPressable((n) => n + 1)} style={styles.pressable}>
+        <Text>RN Pressable</Text>
+      </Pressable>
       {Array.from({ length: 40 }, (_, i) => (
         <View key={i} style={[styles.row, i % 2 ? styles.rowOdd : styles.rowEven]}>
           <Text style={styles.rowText}>row {i + 1}</Text>
@@ -49,6 +53,7 @@ const styles = StyleSheet.create({
   openButton: { padding: 16, backgroundColor: '#cde' },
   content: { padding: 24, gap: 16 },
   counter: { fontSize: 22, fontWeight: '600' },
+  pressable: { padding: 12, backgroundColor: '#dfd', alignSelf: 'flex-start', borderRadius: 8 },
   row: { height: 60, justifyContent: 'center', paddingHorizontal: 12 },
   rowEven: { backgroundColor: '#ddd' },
   rowOdd: { backgroundColor: '#eee' },
