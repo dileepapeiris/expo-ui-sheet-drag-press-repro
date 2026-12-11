@@ -162,3 +162,19 @@ only compile when both build from source. `package.json` sets that:
 Apply the patch to `node_modules/expo-modules-core/ios/Core/Views/SwiftUI/`, run `pod install`
 in `ios/`, and build Release again. With `ExpoModulesCore` from source but the worklets module
 still precompiled, the link fails on a missing `Worklet: AnyArgument` witness table.
+
+### Before and after
+
+Same script, same simulator, same Release configuration; only the two patched source files differ.
+
+| Button in the page sheet | Before (6 drags) | After (6 drags) |
+| --- | --- | --- |
+| `@expo/ui` Button (default) | 3 presses (slow 1/2, held 2/2) | **0 presses** |
+| `@expo/ui` Button (plain) | 4 presses (slow 2/2, held 2/2) | **0 presses** |
+| RN `Pressable` | 0 presses | 0 presses |
+| plain tap on each afterwards | pressed once each | pressed once each |
+
+On the first screen all three stay at 0 presses in both runs, and every drag still scrolled
+(offsets 70 to 209 in the after run; the larger values are quick drags that flung).
+
+![before and after](media/after-fix/sheet-before-vs-after.png)
