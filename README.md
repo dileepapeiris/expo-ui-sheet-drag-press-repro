@@ -149,3 +149,16 @@ begun are left to UIKit, which fails them itself, and nested scroll views are le
 
 The same diff is in [media/after-fix/expo-modules-core-scroll-pan-touch-gate.patch](media/after-fix/expo-modules-core-scroll-pan-touch-gate.patch)
 (monorepo paths under `ios/ExpoModulesCore/`; in the published 58.2.1 package the folder is `ios/Core/`).
+
+### Trying the patch
+
+`expo-modules-core` and `expo-modules-worklets` ship precompiled in SDK 58, so the patched sources
+only compile when both build from source. `package.json` sets that:
+
+```json
+"expo": { "autolinking": { "ios": { "buildFromSource": ["ExpoModulesCore", "ExpoModulesWorklets"] } } }
+```
+
+Apply the patch to `node_modules/expo-modules-core/ios/Core/Views/SwiftUI/`, run `pod install`
+in `ios/`, and build Release again. With `ExpoModulesCore` from source but the worklets module
+still precompiled, the link fails on a missing `Worklet: AnyArgument` witness table.
