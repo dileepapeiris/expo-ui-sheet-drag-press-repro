@@ -20,11 +20,16 @@ function Presses({ where }: { where: string }) {
   const [swiftUI, setSwiftUI] = useState(0);
   const [plain, setPlain] = useState(0);
   const [pressable, setPressable] = useState(0);
+  const [offset, setOffset] = useState(0);
   return (
-    <ScrollView contentContainerStyle={styles.content}>
+    <ScrollView
+      contentContainerStyle={styles.content}
+      onScroll={(e) => setOffset(Math.round(e.nativeEvent.contentOffset.y))}
+      scrollEventThrottle={16}>
       <Text style={styles.counter}>
         {where}: default {swiftUI} · plain {plain} · pressable {pressable}
       </Text>
+      <Text style={styles.offset}>scroll offset {offset}</Text>
       <Host matchContents>
         <Button label="Default button" onPress={() => setSwiftUI((n) => n + 1)} />
       </Host>
@@ -53,6 +58,7 @@ const styles = StyleSheet.create({
   openButton: { padding: 16, backgroundColor: '#cde' },
   content: { padding: 24, gap: 16 },
   counter: { fontSize: 22, fontWeight: '600' },
+  offset: { fontSize: 16, color: '#555' },
   pressable: { padding: 12, backgroundColor: '#dfd', alignSelf: 'flex-start', borderRadius: 8 },
   row: { height: 60, justifyContent: 'center', paddingHorizontal: 12 },
   rowEven: { backgroundColor: '#ddd' },
