@@ -178,3 +178,16 @@ On the first screen all three stay at 0 presses in both runs, and every drag sti
 (offsets 70 to 209 in the after run; the larger values are quick drags that flung).
 
 ![before and after](media/after-fix/sheet-before-vs-after.png)
+
+### After-fix media
+
+| File | What it shows |
+| --- | --- |
+| [media/after-fix/sheet-before-vs-after.png](media/after-fix/sheet-before-vs-after.png) | sheet after 6 drags on the default button: 3 presses before, 0 after |
+| [media/after-fix/sheet-before-vs-after.gif](media/after-fix/sheet-before-vs-after.gif) | the 6 default-button drags side by side, before on the left |
+| [media/after-fix/sheet-default-button-drags.gif](media/after-fix/sheet-default-button-drags.gif) | the same 6 drags with the fix |
+| [media/after-fix/sheet-recording.mp4](media/after-fix/sheet-recording.mp4) | the sheet part of the fixed run (70 s) |
+| [media/after-fix/recording.mp4](media/after-fix/recording.mp4) | the full fixed run (134 s) |
+| [media/after-fix/tap-log.txt](media/after-fix/tap-log.txt) | every drag of the fixed run |
+
+Per-step screenshots of the fixed run use the same names as the bug run under `media/after-fix/`.
