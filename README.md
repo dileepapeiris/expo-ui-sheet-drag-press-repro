@@ -138,7 +138,7 @@ stops the quick drags but not the held ones. Until a fix lands in `expo-modules-
 
 ## Fix
 
-Fix PR: [expo/expo#FIXPR](https://github.com/expo/expo/pull/FIXPR), branch
+Fix PR: [expo/expo#55368](https://github.com/expo/expo/pull/55368), branch
 [`fix/expo-modules-core-swiftui-scroll-pan-press`](https://github.com/dileepapeiris/expo/tree/fix/expo-modules-core-swiftui-scroll-pan-press)
 on the fork. `expo-modules-core` gets a `ScrollPanTouchGate` next to `SystemMenuTouchGate`:
 a passive gesture recognizer on the window that never delays or cancels touches. When a touch
