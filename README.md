@@ -45,3 +45,21 @@ visible while the list scrolls:
 - a `ScrollView` with the three buttons at the top followed by 40 filler rows;
 - an **Open the same list in a page sheet** button that presents the same list in a
   `Modal` with `presentationStyle="pageSheet"`.
+
+## Steps
+
+Each drag starts with the finger on a button and moves up 90 pt so the list scrolls
+(the offset ends at about 80 after the pan's slop). The finger rests 150 ms before it lifts
+so there is no fling. After every drag the list is reset to offset 0 and a screenshot is
+taken. Three speeds were used, two drags each, on every button:
+
+| Kind | Touch down | Movement |
+| --- | --- | --- |
+| quick | moves at once | 90 pt over 300 ms |
+| slow | moves at once | 90 pt over 700 ms |
+| held | still for 400 ms | then 90 pt over 400 ms |
+
+The whole sequence runs first on the first screen and then inside the page sheet.
+At the end, one plain tap on each of the three buttons in the sheet checks that taps still press.
+Touches were injected into DeviceHub with `tools/simtouch.swift` and `tools/drags.sh`;
+the exact order and timing are in [media/tap-log.txt](media/tap-log.txt).
