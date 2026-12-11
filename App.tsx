@@ -1,7 +1,7 @@
 import { Button, Host } from '@expo/ui/swift-ui';
 import { buttonStyle } from '@expo/ui/swift-ui/modifiers';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 export default function App() {
   const [sheet, setSheet] = useState(false);
@@ -12,6 +12,18 @@ export default function App() {
         <Text>Open the same list in a page sheet</Text>
       </Pressable>
       <Presses where="Screen" />
+      <Modal
+        visible={sheet}
+        presentationStyle="pageSheet"
+        animationType="slide"
+        onRequestClose={() => setSheet(false)}>
+        <View style={styles.sheet}>
+          <Pressable onPress={() => setSheet(false)} style={styles.openButton}>
+            <Text>Close</Text>
+          </Pressable>
+          <Presses where="Sheet" />
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -54,6 +66,7 @@ function Presses({ where }: { where: string }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, paddingTop: 60, backgroundColor: '#fff' },
+  sheet: { flex: 1, paddingTop: 16, backgroundColor: '#fff' },
   title: { fontSize: 16, fontWeight: '600', paddingHorizontal: 16, paddingBottom: 8 },
   openButton: { padding: 16, backgroundColor: '#cde' },
   content: { padding: 24, gap: 16 },
