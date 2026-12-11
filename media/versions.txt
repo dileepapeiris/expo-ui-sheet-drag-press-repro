@@ -1,0 +1,21 @@
+Date: 12/11/26
+Simulator: iPhone 17 Pro, iOS 26.5 (23F77), udid E203D3F7-1E73-4B58-A9AE-9C889E1E6DCA
+Xcode: Xcode 27.2 Build version 27B52 
+macOS: 27.2 (26B123)
+Build: npx expo run:ios --configuration Release --no-bundler (Release, JS bundle embedded, no Metro)
+Node: v26.13.1, npm: 11.20.0
+
+npm packages:
+  @expo/ui: ~58.1.1 => 58.1.1
+  expo: ~58.1.2 => 58.1.2
+  expo-status-bar: ~58.0.6 => 58.0.6
+  react: 19.3.0 => 19.3.0
+  react-native: 0.88.2 => 0.88.2
+  @types/react: ~19.3.0 => 19.3.3
+  typescript: ~6.0.3 => 6.0.3
+
+Pods of interest:
+  - ExpoModulesCore (58.2.1):
+  - ExpoUI (58.1.1):
+  - hermes-engine (260318099.0.5):
+  - React-Core (0.88.2):
