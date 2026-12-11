@@ -1,0 +1,39 @@
+08:41:10 Screen: app launched, offset 0 -> screen-00-initial.png
+08:41:13 Screen: quick (90 pt over 300 ms) drag up starting on default (device x=79 y=310) -> screen-01-default-quick-1.png
+08:41:16 Screen: quick (90 pt over 300 ms) drag up starting on default (device x=79 y=310) -> screen-02-default-quick-2.png
+08:41:19 Screen: slow (90 pt over 700 ms) drag up starting on default (device x=79 y=310) -> screen-03-default-slow-1.png
+08:41:23 Screen: slow (90 pt over 700 ms) drag up starting on default (device x=79 y=310) -> screen-04-default-slow-2.png
+08:41:27 Screen: held (400 ms still, then 90 pt over 400 ms) drag up starting on default (device x=79 y=310) -> screen-05-default-held-1.png
+08:41:30 Screen: held (400 ms still, then 90 pt over 400 ms) drag up starting on default (device x=79 y=310) -> screen-06-default-held-2.png
+08:41:33 Screen: quick (90 pt over 300 ms) drag up starting on plain (device x=69 y=348) -> screen-07-plain-quick-1.png
+08:41:37 Screen: quick (90 pt over 300 ms) drag up starting on plain (device x=69 y=348) -> screen-08-plain-quick-2.png
+08:41:40 Screen: slow (90 pt over 700 ms) drag up starting on plain (device x=69 y=348) -> screen-09-plain-slow-1.png
+08:41:44 Screen: slow (90 pt over 700 ms) drag up starting on plain (device x=69 y=348) -> screen-10-plain-slow-2.png
+08:41:47 Screen: held (400 ms still, then 90 pt over 400 ms) drag up starting on plain (device x=69 y=348) -> screen-11-plain-held-1.png
+08:41:51 Screen: held (400 ms still, then 90 pt over 400 ms) drag up starting on plain (device x=69 y=348) -> screen-12-plain-held-2.png
+08:41:54 Screen: quick (90 pt over 300 ms) drag up starting on pressable (device x=79 y=396) -> screen-13-pressable-quick-1.png
+08:41:57 Screen: quick (90 pt over 300 ms) drag up starting on pressable (device x=79 y=396) -> screen-14-pressable-quick-2.png
+08:42:01 Screen: slow (90 pt over 700 ms) drag up starting on pressable (device x=79 y=396) -> screen-15-pressable-slow-1.png
+08:42:04 Screen: slow (90 pt over 700 ms) drag up starting on pressable (device x=79 y=396) -> screen-16-pressable-slow-2.png
+08:42:08 Screen: held (400 ms still, then 90 pt over 400 ms) drag up starting on pressable (device x=79 y=396) -> screen-17-pressable-held-1.png
+08:42:12 Screen: held (400 ms still, then 90 pt over 400 ms) drag up starting on pressable (device x=79 y=396) -> screen-18-pressable-held-2.png
+08:42:16 Sheet: tapped 'Open the same list in a page sheet' -> sheet-00-initial.png
+08:42:18 Sheet: quick (90 pt over 300 ms) drag up starting on default (device x=79 y=301) -> sheet-01-default-quick-1.png
+08:42:21 Sheet: quick (90 pt over 300 ms) drag up starting on default (device x=79 y=301) -> sheet-02-default-quick-2.png
+08:42:25 Sheet: slow (90 pt over 700 ms) drag up starting on default (device x=79 y=301) -> sheet-03-default-slow-1.png
+08:42:28 Sheet: slow (90 pt over 700 ms) drag up starting on default (device x=79 y=301) -> sheet-04-default-slow-2.png
+08:42:32 Sheet: held (400 ms still, then 90 pt over 400 ms) drag up starting on default (device x=79 y=301) -> sheet-05-default-held-1.png
+08:42:36 Sheet: held (400 ms still, then 90 pt over 400 ms) drag up starting on default (device x=79 y=301) -> sheet-06-default-held-2.png
+08:42:39 Sheet: quick (90 pt over 300 ms) drag up starting on plain (device x=69 y=338) -> sheet-07-plain-quick-1.png
+08:42:42 Sheet: quick (90 pt over 300 ms) drag up starting on plain (device x=69 y=338) -> sheet-08-plain-quick-2.png
+08:42:46 Sheet: slow (90 pt over 700 ms) drag up starting on plain (device x=69 y=338) -> sheet-09-plain-slow-1.png
+08:42:49 Sheet: slow (90 pt over 700 ms) drag up starting on plain (device x=69 y=338) -> sheet-10-plain-slow-2.png
+08:42:53 Sheet: held (400 ms still, then 90 pt over 400 ms) drag up starting on plain (device x=69 y=338) -> sheet-11-plain-held-1.png
+08:42:56 Sheet: held (400 ms still, then 90 pt over 400 ms) drag up starting on plain (device x=69 y=338) -> sheet-12-plain-held-2.png
+08:43:00 Sheet: quick (90 pt over 300 ms) drag up starting on pressable (device x=79 y=387) -> sheet-13-pressable-quick-1.png
+08:43:03 Sheet: quick (90 pt over 300 ms) drag up starting on pressable (device x=79 y=387) -> sheet-14-pressable-quick-2.png
+08:43:06 Sheet: slow (90 pt over 700 ms) drag up starting on pressable (device x=79 y=387) -> sheet-15-pressable-slow-1.png
+08:43:10 Sheet: slow (90 pt over 700 ms) drag up starting on pressable (device x=79 y=387) -> sheet-16-pressable-slow-2.png
+08:43:14 Sheet: held (400 ms still, then 90 pt over 400 ms) drag up starting on pressable (device x=79 y=387) -> sheet-17-pressable-held-1.png
+08:43:17 Sheet: held (400 ms still, then 90 pt over 400 ms) drag up starting on pressable (device x=79 y=387) -> sheet-18-pressable-held-2.png
+08:43:22 Sheet: one plain tap on each of the three buttons -> sheet-19-after-taps.png
