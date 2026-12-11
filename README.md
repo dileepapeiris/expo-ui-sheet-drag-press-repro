@@ -76,3 +76,20 @@ the list (offset 72 to 81 in the screenshots).
 | `@expo/ui` Button (default) | 0 / 2 | 0 / 2 | 0 / 2 | **0 / 6** |
 | `@expo/ui` Button (plain) | 0 / 2 | 0 / 2 | 0 / 2 | **0 / 6** |
 | RN `Pressable` | 0 / 2 | 0 / 2 | 0 / 2 | **0 / 6** |
+
+### Page sheet
+
+| Button | quick | slow | held | Total presses |
+| --- | --- | --- | --- | --- |
+| `@expo/ui` Button (default) | 0 / 2 | 1 / 2 | 2 / 2 | **3 / 6** |
+| `@expo/ui` Button (plain) | 0 / 2 | 2 / 2 | 2 / 2 | **4 / 6** |
+| RN `Pressable` | 0 / 2 | 0 / 2 | 0 / 2 | **0 / 6** |
+
+A plain tap on each button afterwards pressed it once (counters 4 · 5 · 1), so the
+buttons themselves work.
+
+So the fault is specific to the sheet and to the SwiftUI buttons: in the sheet every
+held drag and most slow drags pressed the button that the finger started on, while the
+React Native `Pressable` beside them was never pressed, and nothing was pressed on the
+first screen. The 300 ms drags did not press here; the reporter saw quick drags press on
+iOS 27.2, so the threshold may differ by iOS version or drag speed.
