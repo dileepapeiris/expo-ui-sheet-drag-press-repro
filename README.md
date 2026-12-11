@@ -112,3 +112,26 @@ Per-step screenshots: `media/screen-NN-<button>-<kind>.png` for the first screen
 `media/sheet-NN-<button>-<kind>.png` for the sheet, numbered in the order of the tap log.
 `*-00-initial.png` is the state before any drag and `sheet-19-after-taps.png` the state after
 the three control taps.
+
+## Likely cause
+
+The reporter's lldb notes in the issue match what this run shows. The SwiftUI button is
+driven by SwiftUI's own `UIKitResponderGestureRecognizer` on the `_UIHostingView`. When
+the `UIScrollView` pan begins, UIKit fails only recognizers that have not begun yet, and
+`cancelsTouchesInView` only cancels touches delivered to views, so SwiftUI's recognizer,
+already in the changed state, keeps tracking the touch and fires the button when the finger
+lifts. Why the same drag outside a sheet does cancel the button is still open; the sheet's
+presentation (a `UISheetPresentationController` with its own pan for dismissal) changes the
+set of recognizers on the touch. Apple's forums report the same fault for SwiftUI hosted in
+UIKit inside sheets (FB18927179).
+
+React Native's `Pressable` is unaffected because it is cancelled through the touch
+responder system when the scroll view becomes the responder.
+
+## Workaround
+
+The reporter's workaround is a passive window-level gesture recognizer that, when a pan with
+`cancelsTouchesInView` begins, disables and re-enables the touch's recognizers inside a
+`_UIHostingView`, which cancels them. Setting `delaysContentTouches` on the ScrollView
+stops the quick drags but not the held ones. Until a fix lands in `expo-modules-core` or
+`@expo/ui`, a React Native `Pressable` or `Button` inside sheets behaves as expected.
